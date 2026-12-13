@@ -1,9 +1,5 @@
-import math
-
 from commands2.button import CommandGenericHID
 from wpimath import Rotation2d
-
-import drive_wrapper
 
 
 class ControllerWrapper:
@@ -66,12 +62,3 @@ class ControllerWrapper:
     def getRightY(self) -> float:
         raw = -(self.controller.get_raw_axis(self.RIGHT_Y_AXIS) ** 3)
         return raw
-
-    def getTargetAngle(self) -> Rotation2d:
-        x = self.getRightX()
-        y = self.getRightY()
-        if math.sqrt(x * x + y * y) > drive_wrapper.TURN_TO_THETA_DEADBAND:
-            self.last_angle = Rotation2d.from_rotations(
-                math.atan2(x, y) / (2 * math.pi)
-            )
-        return self.last_angle

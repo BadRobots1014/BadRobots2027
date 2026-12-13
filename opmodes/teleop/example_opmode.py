@@ -1,16 +1,15 @@
-import commands2
-from wpilib import PeriodicOpMode, teleop
+from wpilib import teleop
 
-from container import RobotContainer
 from controllers.example_controller import ExampleController
+from opmodes.base_opmode import BaseOpMode
+from robot import BiocoreBot
 
 
-@teleop(name="Example TeleOp", group="Test OpModes", description="Code Example TeleOp")
-class ExampleOpMode(PeriodicOpMode):
-    def __init__(self) -> None:
-        super().__init__()
+@teleop(name="Example TeleOp", group="Test", description="Code Example TeleOp")
+class ExampleOpMode(BaseOpMode):
+    def __init__(self, robot: BiocoreBot) -> None:
+        super().__init__(robot)
         # This code runs when the OpMode is first constructed
-        self.robot = RobotContainer()
         self.example_controller = ExampleController()
         pass
 
@@ -18,17 +17,15 @@ class ExampleOpMode(PeriodicOpMode):
         # This code runs when the OpMode is selected but not enabled
         pass
 
-    def start(self) -> None:
-        # This code runs when the OpMode transitions from disabled to enabled
-        self.example_controller.configure(self.robot)
+    def periodic(self) -> None:
+        # This code runs when the OpMode is selected and enabled
         pass
 
-    def periodic(self) -> None:
-        # This code runs every period of the robot (roughly 20ms)
-        commands2.CommandScheduler.get_instance().run()
+    def start(self) -> None:
+        # This code runs when the OpMode transitions from disabled to enabled
+        self.example_controller.configure(self.robot_container)
         pass
 
     def end(self) -> None:
         # This code runs when the OpMode transitions from enabled to disabled
-        commands2.CommandScheduler.get_instance().cancel_all()
         pass
