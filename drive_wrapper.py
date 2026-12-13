@@ -2,13 +2,12 @@ from collections.abc import Callable
 import math
 
 import commands2
+from generated.tuner_constants import TunerConstants
 from phoenix6 import swerve
+from phoenix6.swerve.utility.geometry import Rotation2d
+from subsystems.swerve_drivetrain import CommandSwerveDrivetrain
 from wpimath import PIDController
 from wpimath.units import rotations_to_radians
-from phoenix6.swerve.utility.geometry import Rotation2d
-
-from generated.tuner_constants import TunerConstants
-from subsystems.swerve_drivetrain import CommandSwerveDrivetrain
 
 # drive speeds/limits
 SLOW_SPEED_JOYSTICK_MODIFIER = 0.5

@@ -1,11 +1,9 @@
 import math
 
-from wpilib._wpilib import GenericHID
+from commands2.button import CommandGenericHID
 from wpimath import Rotation2d
 
 import drive_wrapper
-from robot_class import RobotClass
-from commands2.button import CommandGenericHID
 
 
 class ControllerWrapper:
@@ -73,5 +71,7 @@ class ControllerWrapper:
         x = self.getRightX()
         y = self.getRightY()
         if math.sqrt(x * x + y * y) > drive_wrapper.TURN_TO_THETA_DEADBAND:
-            self.last_angle = Rotation2d.from_rotations(math.atan2(x, y) / (2 * math.pi))
+            self.last_angle = Rotation2d.from_rotations(
+                math.atan2(x, y) / (2 * math.pi)
+            )
         return self.last_angle
