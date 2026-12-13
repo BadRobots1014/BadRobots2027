@@ -2,6 +2,7 @@ from commands2 import Command
 
 from subsystems.example_subsystem import ExampleSubsystem
 
+
 class ExampleCommand(Command):
     def __init__(self, subsystem: ExampleSubsystem) -> None:
         super().__init__()

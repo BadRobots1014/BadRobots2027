@@ -1,0 +1,79 @@
+# ruff.toml — Python 3.14, flat layout
+line-length = 88
+target-version = "py314"
+
+exclude = [
+  ".git",
+  ".venv",
+  "venv",
+  "__pycache__",
+  "build",
+  "dist",
+  "generated/tuner_constants.py",
+]
+
+[lint]
+select = [
+  "E", # pycodestyle errors
+  "W", # pycodestyle warnings
+  "F", # Pyflakes
+  "I", # isort
+  "B", # flake8-bugbear
+  "C4", # flake8-comprehensions
+  "UP", # pyupgrade
+  "N", # pep8-naming
+  "SIM", # flake8-simplify
+  "RUF", # Ruff-native rules
+  "S", # flake8-bandit
+  "PTH", # flake8-use-pathlib
+  "ERA", # comment-out-code
+  "PL", # Pylint
+  "TRY", # try-except-patterns
+  "PERF", # performance
+  "ANN", # annotations
+  "ARG", # unused arguments
+  "LOG", # logging best practices
+  "FBT", # boolean trap (prevents confusing True/False args)
+]
+
+ignore = [
+  "E501", # Line too long (handled by formatter)
+  "S101", # Allow assert statements
+  "TRY003", # Allow descriptive exception messages inline
+  "PLR0913", # Allow functions with many parameters
+  "PLR0915", # Allow functions with many statements
+  "PLR0917", # Allow functions with many positional arguments
+  "ANN204", # Don't require return type annotations for __init__
+  "COM812", # Trailing comma rules (handled by formatter)
+  "ISC001", # Single-line implicit string concatenation (handled by formatter)
+  "ERA001", # Allow commented-out code
+  "N802", # Allow mixedCase function names (e.g. WPILib conventions)
+  "FBT001", # Allow boolean positional arguments in function definitions
+  "FBT002", # Allow boolean positional arguments in function calls
+  "TRY002", # Allow raising built-in exception types
+  "SIM103", # Allow returning conditions directly or using explicit if/else
+  "PLW0603", # Allow use of global statements
+  "PLR2004", # Allow magic values in comparisons
+  "PLR0911", # Allow functions with many return statements
+  "PLR0912", # Allow functions with many branches
+]
+
+[lint.per-file-ignores]
+"commands/*" = ["ARG002"] # unused args; needed to meet commands2 abstractions
+"physics.py" = ["ARG002"] # unused args; needed to meet sim abstractions
+"routines/*" = ["ARG002"] # unused args; needed to meet commands2 abstractions
+"tests/*" = [
+  "S",
+  "ANN",
+  "PLR2004",
+  "ARG",
+  "F403",
+  "F405",
+]
+
+[lint.isort]
+combine-as-imports = true
+force-sort-within-sections = true
+
+[format]
+docstring-code-format = true # Also formats Python code inside docstrings!
