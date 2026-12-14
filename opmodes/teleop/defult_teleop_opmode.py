@@ -17,11 +17,9 @@ class DefultTeleOpOpMode(BaseOpMode):
         self.main_controller = (
             ExampleController()
         )  # TODO: Replace this with the actual drive controller
-        pass
 
     def start(self) -> None:
         self.main_controller.configure(self.robot_container)
-        pass
 
     def periodic(self) -> None:
-        print(self.robot_container.num)
+        pass
