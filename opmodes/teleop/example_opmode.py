@@ -1,11 +1,18 @@
 from wpilib import teleop
+from wpiutil import Color
 
 from controllers.example_controller import ExampleController
 from opmodes.base_opmode import BaseOpMode
 from robot import BiocoreBot
 
 
-@teleop(name="Example TeleOp", group="Test", description="Code Example TeleOp")
+@teleop(
+    name="Example TeleOp",
+    group="Test",
+    description="Code Example TeleOp",
+    text_color=Color.LIGHT_GRAY,
+    background_color=Color.DARK_GRAY,
+)
 class ExampleOpMode(BaseOpMode):
     def __init__(self, robot: BiocoreBot) -> None:
         super().__init__(robot)
