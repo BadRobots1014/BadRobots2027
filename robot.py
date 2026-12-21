@@ -21,5 +21,3 @@ class BiocoreBot(OpModeRobot):
 
     def driver_station_connected(self) -> None:
         pass
-
-    
