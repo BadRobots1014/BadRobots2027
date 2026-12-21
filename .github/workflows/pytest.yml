@@ -20,7 +20,7 @@ jobs:
           python -m pip install --upgrade pip setuptools wheel
           ROBOTPY_VERSION=$(python -c "import tomllib; print(tomllib.load(open('pyproject.toml', 'rb'))['tool']['robotpy']['robotpy_version'])")
           pip install "robotpy==$ROBOTPY_VERSION"
-          robotpy sync
+          robotpy sync --no-upgrade-project
 
       - name: Test with pytest
         run: robotpy test
