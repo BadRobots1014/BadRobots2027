@@ -14,7 +14,7 @@ class RobotContainer:
         """
         Always runs no matter which OpMode (if any) is selected.
         """
-        match_time = wpilib.DriverStationBackend.get_match_time()
+        match_time = wpilib.MatchState.get_match_time()
         self.telemetry.log("/Match Info/Match Time", match_time)
 
         wpilib.DriverStationDisplay.update_lines()
