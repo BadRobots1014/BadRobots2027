@@ -2,12 +2,14 @@ from collections.abc import Callable
 import math
 
 import commands2
-from generated.tuner_constants import TunerConstants
 from phoenix6 import swerve
 from phoenix6.swerve.utility.geometry import Rotation2d
-from subsystems.swerve_drivetrain import CommandSwerveDrivetrain
 from wpimath import PIDController
 from wpimath.units import rotations_to_radians
+
+from generated.tuner_constants import TunerConstants
+from subsystems.command_swerve_drivetrain import CommandSwerveDrivetrain
+from swerve_telemetry import SwerveTelemetry
 
 # drive speeds/limits
 SLOW_SPEED_JOYSTICK_MODIFIER = 0.5
@@ -37,6 +39,7 @@ class DriveWrapper:
         self.nudge_speed = NUDGE_SPEED
         self.max_speed = MAX_SPEED
         self.max_angular_speed = MAX_ANGULAR_SPEED
+        self.logger = SwerveTelemetry(MAX_SPEED)
 
         self.drivetrain = drivetrain
 
@@ -78,7 +81,7 @@ class DriveWrapper:
             CORRECTION_PID_P, CORRECTION_PID_I, CORRECTION_PID_D
         )
 
-        self.drivetrain.configure_auto_builder()
+        # self.drivetrain.configure_auto_builder()
 
     def field_centric_drive_command(
         self,

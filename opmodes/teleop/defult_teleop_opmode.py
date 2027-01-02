@@ -1,7 +1,7 @@
 from wpilib import teleop
 from wpiutil import Color
 
-from controllers.example_controller import ExampleController
+from controllers.main_controller import MainController
 from opmodes.base_opmode import BaseOpMode
 from robot import BiocoreBot
 
@@ -17,9 +17,7 @@ class DefultTeleOpOpMode(BaseOpMode):
     def __init__(self, robot: BiocoreBot) -> None:
         super().__init__(robot)
 
-        self.main_controller = (
-            ExampleController()
-        )  # TODO: Replace this with the actual drive controller
+        self.main_controller = MainController()
 
     def start(self) -> None:
         self.main_controller.configure(self.robot_container)

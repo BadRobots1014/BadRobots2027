@@ -22,6 +22,6 @@ components = [
 # Other pip packages to install, such as vendor packages (each element
 # is equivalent to a line in requirements.txt)
 requires = [
-  "phoenix6==26.70.0a2",
+  "phoenix6~=27.0b1",
   "robotpy-pathplannerlib==2026.1.2",
 ]

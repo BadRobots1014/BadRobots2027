@@ -1,5 +1,5 @@
 from commands.example_command import ExampleCommand
-from controller import ControllerWrapper
+from controller_wrapper import ControllerWrapper
 from robot_container import RobotContainer
 
 
